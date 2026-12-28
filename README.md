@@ -21,7 +21,7 @@ Projeto desenvolvido para a disciplina de **Modelagem Matemático-Computacional 
 │   └── metrics.csv           # Métricas numéricas consolidadas da simulação
 ├── src/
 │   └── sir_raiva.py          # Script único de simulação, métricas e gráficos
-├── PROMPT_IA.md              # Texto integral do prompt utilizado
+├── PROMPT_IA.md              # Sequência de prompts iterativos e etapas de validação
 ├── README.md                 # Instruções e resumo dos resultados
 └── requirements.txt          # Dependências Python
 ```
