@@ -1,0 +1,241 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage[brazil]{babel}
+  \usepackage{lmodern}
+  \usepackage{helvet}
+\else
+  \usepackage{fontspec}
+  \usepackage[brazil]{babel}
+\fi
+\usepackage[top=1.8cm,bottom=1.9cm,left=1.6cm,right=1.6cm,columnsep=0.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont={bf,sf},labelsep=period]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}{../figures/}{./}}
+
+\definecolor{scirepdark}{RGB}{15,43,70}
+\definecolor{scirepaccent}{RGB}{0,114,178}
+\definecolor{scirepbg}{RGB}{244,247,250}
+\definecolor{scireprule}{RGB}{195,210,224}
+
+\titleformat{\section}
+  {\sffamily\bfseries\large\color{scirepdark}}
+  {\thesection.}{0.5em}{}[\vspace{-0.35em}\textcolor{scireprule}{\titlerule[0.7pt]}]
+\titlespacing*{\section}{0pt}{1.15em}{0.5em}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{scirepaccent}}
+  {\thesubsection}{0.45em}{}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{scireprule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\scriptsize\color{scirepdark} MODELAGEM MATEMÁTICO-COMPUTACIONAL APLICADA À EPIDEMIOLOGIA (UFRPE)}
+\fancyhead[R]{\sffamily\scriptsize\color{gray} SIR -- Raiva Urbana}
+\fancyfoot[C]{\sffamily\footnotesize\color{scirepdark} \thepage}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\sffamily\footnotesize\color{scirepdark} \thepage}
+}
+
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\shorthandoff{"}
+\thispagestyle{firstpage}
+
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \noindent{\sffamily\footnotesize\bfseries\color{scirepaccent} ARTIGO CIENTÍFICO \;\textbar\; EPIDEMIOLOGIA COMPUTACIONAL \;\textbar\; UFRPE}
+    \vspace{0.3em}
+    \hrule height 1.2pt
+    \vspace{0.75em}
+
+    {\sffamily\bfseries\fontsize{17.5}{21}\selectfont\color{scirepdark}
+    Vacinação Canina e Controle de Surtos: Modelagem Compartimental SIR da Propagação da Raiva Urbana\par}
+    \vspace{0.55em}
+
+    {\sffamily\normalsize\textbf{Hivison Santos Silva}$^{1,*}$\par}
+    \vspace{0.2em}
+    {\sffamily\footnotesize\color{black!75}
+    $^{1}$Bacharelado em Sistemas de Informação, Universidade Federal Rural de Pernambuco (UFRPE), Recife, PE, Brasil.
+    \quad $^{*}$Disciplina: Modelagem Matemático-Computacional Aplicada à Epidemiologia.\par}
+    \vspace{0.7em}
+
+    \noindent\colorbox{scirepbg}{%
+      \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+        \vspace{0.35em}
+        \sffamily\small
+        \noindent\textbf{\color{scirepdark}Resumo.}
+        A raiva urbana transmitida por cães permanece uma zoonose de elevada relevância em saúde pública devido à letalidade clínica próxima de 100\%, embora seja inteiramente prevenível por imunização canina em massa. Este trabalho formula, implementa e analisa numericamente um modelo compartimental SIR com vacinação contínua para uma população fechada de $N = 10.000$ cães ao longo de $180$ dias ($\beta = 0{,}36$/dia, $\gamma = 0{,}20$/dia, $R_0 = 1{,}80$, $I(0) = 10$), comparando três regimes de controle: Cenário Base ($\nu = 0{,}00$/dia), Vacinação Moderada ($\nu = 0{,}01$/dia) e Vacinação Intensiva de Bloqueio ($\nu = 0{,}03$/dia). As equações diferenciais ordinárias foram resolvidas em Python (\texttt{scipy.integrate.solve\_ivp}, método RK45), com erro máximo de conservação populacional inferior a $1{,}1 \times 10^{-11}$. Sem vacinação, o surto atinge pico de $1.184{,}52$ cães infectados no dia $40{,}20$, acumulando $7.329{,}45$ óbitos ($73{,}29\%$ da população). A vacinação moderada reduz o pico para $269{,}51$ infectados ($-77{,}25\%$, dia $40{,}04$) e os óbitos acumulados para $2.263{,}21$ ($-69{,}12\%$). Já a campanha intensiva de bloqueio antecipa e achata drasticamente a onda epidêmica, limitando o pico a $39{,}51$ cães no dia $18{,}93$ e restringindo o total acumulado a $244{,}52$ óbitos ($-96{,}66\%$). Os resultados quantificam a importância da velocidade de cobertura vacinal na mitigação de surtos e fornecem uma base computacional simples e reprodutível para apoio didático e vigilância de zoonoses.
+
+        \vspace{0.4em}
+        \noindent\textbf{\color{scirepdark}Abstract.}
+        \textit{Urban rabies transmitted by domestic dogs remains a major public health concern due to its near-100\% clinical lethality, despite being fully preventable through mass canine vaccination. We formulate, implement, and numerically analyze a compartmental SIR model with continuous vaccination for a closed population of $N = 10{,}000$ dogs over $180$ days ($\beta = 0.36$/day, $\gamma = 0.20$/day, $R_0 = 1.80$, $I(0) = 10$), comparing three control regimes: Baseline ($\nu = 0.00$/day), Moderate Vaccination ($\nu = 0.01$/day), and Intensive Blockade Vaccination ($\nu = 0.03$/day). The ordinary differential equations were solved in Python (\texttt{scipy.integrate.solve\_ivp}, RK45 method), preserving population conservation within $1.1 \times 10^{-11}$. Without vaccination, the outbreak peaks at $1{,}184.52$ infected dogs on day $40.20$ and yields $7{,}329.45$ cumulative deaths ($73.29\%$ of the population). Moderate vaccination reduces the peak to $269.51$ ($-77.25\%$, day $40.04$) and cumulative deaths to $2{,}263.21$ ($-69.12\%$). Intensive blockade curtails the epidemic early, lowering the peak to $39.51$ infected dogs on day $18.93$ and limiting cumulative deaths to $244.52$ ($-96.66\%$). These findings underscore the decisive role of vaccination speed during outbreak response and offer a transparent, reproducible codebase for teaching and urban zoonosis surveillance.}
+
+        \vspace{0.35em}
+        \noindent\textbf{\color{scirepdark}Palavras-chave:} Raiva canina; Modelo SIR; Vacinação em massa; Número básico de reprodução ($R_0$); Epidemiologia computacional.
+        \vspace{0.3em}
+      }%
+    }
+    \vspace{1.0em}
+  \end{@twocolumnfalse}
+]
+
+\section{Introdução}
+
+A raiva é uma encefalite viral aguda causada por vírus do gênero \textit{Lyssavirus} e constitui uma das zoonoses mais letais conhecidas, apresentando taxa de letalidade próxima de $100\%$ após o início dos sinais clínicos tanto em humanos quanto em cães \cite{who2018rabies}. Em áreas urbanas de países em desenvolvimento, o cão doméstico atua como o principal reservatório e transmissor do vírus para a população humana por meio de mordeduras e arranhaduras. Apesar da gravidade clínica, a raiva transmitida por cães é completamente evitável mediante a interrupção do ciclo de transmissão animal por meio de vacinação canina sistemática, acompanhada de vigilância epidemiológica e profilaxia pós-exposição humana \cite{who2018rabies}.
+
+Alinhada à estratégia global \textit{Zero by 30} --- que visa eliminar mortes humanas por raiva mediada por cães até 2030 ---, a Organização Mundial da Saúde (OMS) recomenda manter cobertura vacinal mínima de $70\%$ da população canina em áreas endêmicas \cite{who2018rabies}. Estudos empíricos clássicos demonstram que o número básico de reprodução ($R_0$) da raiva canina é relativamente baixo, frequentemente situado abaixo de $2$ em diferentes cenários epidemiológicos \cite{hampson2009transmission}. Essa característica explica por que o limiar teórico de imunidade de rebanho ($p_c = 1 - 1/R_0$) é atingível na prática; contudo, a rápida renovação demográfica canina (nascimentos, mortes e mobilidade) dilui a imunidade populacional ao longo do tempo, exigindo metas operacionais superiores ao limiar estático e campanhas rápidas de bloqueio diante de introduções virais \cite{hampson2009transmission,who2018rabies}.
+
+Sob o ponto de vista quantitativo, existe uma diferença prática relevante entre a cobertura profilática prévia e a \textit{taxa diária de vacinação reativa} ($\nu$) empregada após o surgimento de casos índice. Quando o surto já está em curso, a redução de óbitos depende da competição temporal entre o crescimento exponencial das infecções e a retirada de animais suscetíveis para o compartimento imune. Modelos compartimentais determinísticos derivados da formulação seminal de Kermack e McKendrick \cite{kermack1927contribution} oferecem uma estrutura parcimoniosa e transparente para avaliar exatamente essa disputa dinâmica \cite{anderson1991infectious,keeling2008modeling}.
+
+Neste contexto, o código desenvolvido neste estudo cumpre dois objetivos complementares: (i) do ponto de vista didático e científico, permite reproduzir e auditar, em um único script Python sem dependências complexas, o efeito quantitativo da taxa de vacinação canina sobre o achatamento e a contenção de surtos; e (ii) do ponto de vista aplicado, serve como ferramenta exploratória preliminar para gestores e estudantes avaliarem a ordem de grandeza entre campanhas moderadas e campanhas intensivas de bloqueio em municípios de pequeno a médio porte populacional canino.
+
+\section{Métodos}
+
+\subsection{Formulação do Modelo SIR com Vacinação}
+
+Adotou-se um modelo compartimental determinístico do tipo SIR (Suscetíveis--Infectados--Removidos) com vacinação contínua de indivíduos suscetíveis \cite{kermack1927contribution,anderson1991infectious,keeling2008modeling}. A população canina urbana foi considerada fechada e homogeneamente misturada, com tamanho total constante $N = S(t) + I(t) + R(t) = 10.000$ cães ao longo de um horizonte de $180$ dias ($t \in [0, 180]$). A dinâmica temporal é descrita pelo sistema de equações diferenciais ordinárias (EDOs):
+\begin{align}
+  \frac{dS}{dt} &= -\beta \frac{S I}{N} - \nu S, \label{eq:dS} \\
+  \frac{dI}{dt} &= \beta \frac{S I}{N} - \gamma I, \label{eq:dI} \\
+  \frac{dR}{dt} &= \gamma I + \nu S, \label{eq:dR}
+\end{align}
+em que $S(t)$ representa os cães suscetíveis ao vírus, $I(t)$ os cães infectados e transmissores, e $R(t)$ o compartimento de removidos, que agrega tanto os óbitos decorrentes da raiva (dada sua letalidade próxima de $100\%$) quanto os cães imunizados pela vacinação.
+
+O parâmetro $\beta$ corresponde à taxa efetiva de transmissão por mordedura ou contato por dia; $\gamma$ representa a taxa de remoção clínica, associada a um período infeccioso médio de $1/\gamma = 5$ dias até o óbito ($\gamma = 0{,}20$/dia); e $\nu$ denota a taxa diária de vacinação aplicada aos cães suscetíveis (com assunção simplificadora de imunização imediata). Pela condição de equilíbrio livre de doença, o número básico de reprodução é dado por:
+\begin{equation}
+  R_0 = \frac{\beta}{\gamma}. \label{eq:r0}
+\end{equation}
+Para $\beta = 0{,}36$/dia e $\gamma = 0{,}20$/dia, obtém-se $R_0 = 1{,}80$, valor coerente com a faixa empírica inferior a $2$ relatada para a raiva canina \cite{hampson2009transmission}. O limiar teórico estático de imunidade populacional necessário para impedir o crescimento epidêmico ($dI/dt < 0$ no instante inicial) é:
+\begin{equation}
+  p_c = 1 - \frac{1}{R_0} = 1 - \frac{1}{1{,}80} \approx 44{,}44\%. \label{eq:pc}
+\end{equation}
+
+\subsection{Cenários e Métricas Epidemiológicas}
+
+As condições iniciais representam a introdução recente de $10$ cães transmissores em uma população totalmente suscetível: $I(0) = 10$, $R(0) = 0$ e $S(0) = N - I(0) = 9.990$. Três cenários de intervenção foram comparados mantendo $\beta$ e $\gamma$ fixos:
+\begin{enumerate}
+  \item \textbf{Cenário Base (Sem Vacinação):} $\nu = 0{,}00$/dia.
+  \item \textbf{Vacinação Moderada:} $\nu = 0{,}01$/dia (ritmo contínuo correspondente a cerca de $1\%$ dos suscetíveis remanescentes por dia).
+  \item \textbf{Vacinação Intensiva (Campanha de Bloqueio):} $\nu = 0{,}03$/dia (mobilização rápida equivalente a cerca de $3\%$ dos suscetíveis remanescentes por dia).
+\end{enumerate}
+
+A Tabela~\ref{tab:parametros} consolida os parâmetros biológicos, operacionais e as condições iniciais do modelo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Parâmetros biológicos, taxas de vacinação e condições iniciais adotados nas simulações SIR para raiva urbana.}
+  \label{tab:parametros}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Símbolo} & \textbf{Descrição} & \textbf{Valor} \\
+    \midrule
+    $N$ & População canina total & $10.000$ cães \\
+    $t$ & Horizonte de simulação & $[0,\;180]$ dias \\
+    $S(0)$ & Cães suscetíveis iniciais & $9.990$ cães \\
+    $I(0)$ & Cães infectados iniciais & $10$ cães \\
+    $R(0)$ & Cães removidos iniciais & $0$ cães \\
+    $\beta$ & Taxa de transmissão & $0{,}36$/dia \\
+    $\gamma$ & Taxa de remoção ($1/5$ dias) & $0{,}20$/dia \\
+    $R_0$ & Número básico de reprodução & $1{,}80$ \\
+    $\nu_{\text{base}}$ & Taxa diária (Cenário Base) & $0{,}00$/dia \\
+    $\nu_{\text{mod}}$ & Taxa diária (Moderada) & $0{,}01$/dia \\
+    $\nu_{\text{int}}$ & Taxa diária (Intensiva) & $0{,}03$/dia \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Como $R(t)$ combina óbitos pela doença e animais vacinados quando $\nu > 0$, a contabilização rigorosa do impacto epidemiológico foi obtida separando os dois fluxos por integração numérica (regra do trapézio, \texttt{np.trapezoid}):
+\begin{equation}
+  D_{\text{acum}} = \int_{0}^{180} \gamma I(t)\,dt, \qquad
+  V_{\text{acum}} = \int_{0}^{180} \nu S(t)\,dt,
+  \label{eq:integrais}
+\end{equation}
+em que $D_{\text{acum}}$ representa o total acumulado de cães infectados que evoluíram a óbito pela doença e $V_{\text{acum}}$ o total de cães imunizados durante a campanha. Adicionalmente, calcularam-se o pico de infectados ($I_{\max} = \max_t I(t)$), o dia do pico ($t_{\text{pico}}$) e as reduções percentuais de óbitos e de pico em relação ao Cenário Base.
+
+\subsection{Implementação Computacional}
+
+O sistema \eqref{eq:dS}--\eqref{eq:dR} foi implementado em Python~3 no script único \texttt{src/sir\_raiva.py}, utilizando as bibliotecas \texttt{numpy}, \texttt{scipy}, \texttt{pandas} e \texttt{matplotlib}. A integração numérica foi realizada com \texttt{scipy.integrate.solve\_ivp} pelo método explícito de Runge--Kutta de ordens $4(5)$ (\texttt{RK45}), com tolerâncias rigorosas (\texttt{rtol = }$10^{-9}$, \texttt{atol = }$10^{-12}$) sobre malha uniforme de $18.001$ pontos ($\Delta t = 0{,}01$ dia). A consistência numérica foi auditada pelo erro máximo absoluto de conservação populacional $\max_t |S(t) + I(t) + R(t) - N|$, que permaneceu em $9{,}10 \times 10^{-12}$ (Base), $5{,}46 \times 10^{-12}$ (Moderada) e $1{,}09 \times 10^{-11}$ (Intensiva). As métricas consolidadas são salvas automaticamente em \texttt{results/metrics.csv} e os gráficos vetoriais/raster em $300$ DPI em \texttt{figures/}.
+
+\section{Resultados}
+
+A Tabela~\ref{tab:resultados} sintetiza os resultados numéricos exatos obtidos para os três cenários após $180$ dias de simulação. No \textbf{Cenário Base} ($\nu = 0{,}00$/dia), a ausência de intervenção permite rápida expansão do vírus: o número de cães infectados simultâneos cresce até atingir o pico de $1.184{,}52$ cães ($11{,}85\%$ da população total) no dia $40{,}20$. Ao final do período analisado, o surto produz $7.329{,}45$ óbitos acumulados ($73{,}29\%$ de toda a população canina), restando $2.670{,}55$ cães suscetíveis e apenas $0{,}0017$ infectado residual (extinção epidêmica por esgotamento de suscetíveis).
+
+\begin{table*}[t]
+  \centering
+  \caption{Métricas epidemiológicas consolidadas após 180 dias de simulação para os três cenários de vacinação ($N = 10.000$, $\beta = 0{,}36$/dia, $\gamma = 0{,}20$/dia, $R_0 = 1{,}80$, $I(0) = 10$). Valores extraídos diretamente de \texttt{results/metrics.csv}.}
+  \label{tab:resultados}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    \textbf{Cenário} & \textbf{$\nu$ (/dia)} & \textbf{Pico $I_{\max}$} & \textbf{Dia do pico} & \textbf{Óbitos acum.}$^{a}$ & \textbf{Red. óbitos / pico} & \textbf{Vacinados acum.}$^{b}$ \\
+    \midrule
+    Cenário Base (Sem Vacinação) & $0{,}00$ & $1.184{,}52$ & $40{,}20$ & $7.329{,}45$ & Ref. / Ref. & $0{,}00$ \\
+    Vacinação Moderada & $0{,}01$ & $269{,}51$ & $40{,}04$ & $2.263{,}21$ & $69{,}12\%$ / $77{,}25\%$ & $6.638{,}01$ \\
+    Vacinação Intensiva (Bloqueio) & $0{,}03$ & $39{,}51$ & $18{,}93$ & $244{,}52$ & $96{,}66\%$ / $96{,}66\%$ & $9.712{,}31$ \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{0.25em}
+
+  {\footnotesize $^{a}$Total acumulado de cães infectados/óbitos pela doença, $\int_0^{180} \gamma I(t)\,dt$. \quad $^{b}$Total acumulado de cães imunizados, $\int_0^{180} \nu S(t)\,dt$. Ao dia $180$, restam $2.670{,}55$, $1.098{,}79$ e $43{,}18$ cães suscetíveis nos cenários Base, Moderada e Intensiva, respectivamente.}
+\end{table*}
+
+No cenário de \textbf{Vacinação Moderada} ($\nu = 0{,}01$/dia), observa-se expressivo achatamento da curva epidêmica (Figura~\ref{fig:cenarios}). Embora o instante do pico permaneça praticamente inalterado em $40{,}04$ dias, sua magnitude cai para $269{,}51$ cães infectados, representando redução de $77{,}25\%$ frente ao Cenário Base. O total acumulado de óbitos diminui para $2.263{,}21$ cães --- queda de $69{,}12\%$, equivalente a aproximadamente $5.066$ mortes caninas evitadas ---, enquanto $6.638{,}01$ cães são vacinados e $1.098{,}79$ permanecem suscetíveis ao término dos $180$ dias.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig1_cenarios.png}
+  \caption{Comparação da evolução temporal do número de cães infectados $I(t)$ nos três cenários avaliados ao longo de $180$ dias. Os pontos destacados indicam o pico epidêmico e o respectivo dia de ocorrência em cada regime de vacinação.}
+  \label{fig:cenarios}
+\end{figure}
+
+O impacto mais contundente ocorre no cenário de \textbf{Vacinação Intensiva} ($\nu = 0{,}03$/dia), que simula uma campanha emergencial de bloqueio. Além de reduzir o pico em $96{,}66\%$ (para apenas $39{,}51$ cães infectados simultâneos), a intervenção antecipa o ponto de inflexão da epidemia em mais de $21$ dias, com o pico ocorrendo já no dia $18{,}93$. O total acumulado de óbitos cai para $244{,}52$ cães --- redução de $96{,}66\%$ (cerca de $7.085$ vidas caninas preservadas em comparação ao Cenário Base). Nesse regime, $9.712{,}31$ cães são imunizados até o dia $180$, restando apenas $43{,}18$ suscetíveis e praticamente zero infectados ($I(180) < 10^{-4}$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{fig2_sir_base.png}
+  \caption{Evolução completa dos compartimentos Suscetíveis $S(t)$, Infectados $I(t)$ e Removidos/Óbitos $R(t)$ no Cenário Base ($\nu = 0{,}00$/dia, $R_0 = 1{,}80$). A linha tracejada vertical assinala o dia do pico epidêmico ($t = 40{,}20$ dias, $I_{\max} = 1.184{,}52$ cães).}
+  \label{fig:sir_base}
+\end{figure}
+
+A Figura~\ref{fig:sir_base} detalha a dinâmica completa entre os compartimentos no Cenário Base. Verifica-se a rápida depleção da fração suscetível $S(t)$ entre os dias $20$ e $60$, período que coincide com a ascensão abrupta de $R(t)$ e com o cruzamento do limiar $S(t)/N = 1/R_0 \approx 55{,}56\%$ ($S \approx 5.556$ cães) exatamente no dia $40{,}20$, quando $dI/dt = 0$ e $I(t)$ atinge seu máximo. A partir do dia $90$, o surto praticamente cessa por falta de suscetíveis suficientes para sustentar a cadeia de transmissão ($R_e(t) = R_0 S(t)/N < 1$), embora quase três quartos da população original já tenham sido perdidos para a doença.
+
+\section{Discussão e Conclusão}
+
+Os resultados evidenciam a diferença crítica entre \textit{conter} e \textit{suprimir} um surto de raiva urbana. Na campanha moderada ($\nu = 0{,}01$/dia), embora haja redução substancial de $69{,}12\%$ nos óbitos frente ao cenário sem intervenção, ainda ocorrem $2.263{,}21$ casos fatais --- uma carga incompatível com a segurança sanitária urbana devido ao risco elevado de mordeduras e exposições humanas. Em contraste, a vacinação intensiva de bloqueio ($\nu = 0{,}03$/dia) reduz a fração suscetível abaixo do limiar crítico $1/R_0 \approx 55{,}56\%$ muito mais rapidamente: sob vacinação isolada, o tempo necessário para atingir esse patamar seria $t^* = \ln(R_0)/\nu$, correspondendo a cerca de $58{,}8$ dias para $\nu = 0{,}01$/dia contra apenas $19{,}6$ dias para $\nu = 0{,}03$/dia (valor ligeiramente encurtado para $18{,}93$ dias no modelo acoplado devido à remoção adicional causada pela própria infecção).
+
+Do ponto de vista de saúde pública e operacionalização das Unidades de Vigilância de Zoonoses (UVZs), essa comparação quantifica por que protocolos emergenciais priorizam mutirões de bloqueio rápido no entorno de focos confirmados \cite{who2018rabies}. Mesmo quando $R_0 = 1{,}80$ gera um limiar estático teórico de $44{,}44\%$, alcançar e manter a meta de $70\%$ recomendada pela OMS \cite{who2018rabies} oferece margem de segurança essencial contra heterogeneidades espaciais, cães não domiciliados, falhas de cobertura e reposição demográfica rápida \cite{hampson2009transmission}. Adicionalmente, nota-se que no cenário intensivo os óbitos acumulados representam apenas $2{,}45\%$ da população inicial, reduzindo drasticamente tanto a mortalidade animal quanto a demanda emergencial por imunoglobulina e vacina humana pós-exposição.
+
+Algumas limitações inerentes à simplicidade do modelo SIR devem ser consideradas na interpretação dos resultados: (i) a ausência de um compartimento de expostos/latentes ($E$, como em modelos SEIR), uma vez que a raiva possui período de incubação variável e frequentemente prolongado em cães \cite{hampson2009transmission}, o que na prática estende a escala temporal real do surto e amplia a janela para resposta vacinal; (ii) a hipótese de mistura homogênea, que não captura aglomerados espaciais nem diferenças entre cães domiciliados e errantes; (iii) a população fechada sem natalidade, mortalidade natural ou migração ao longo dos $180$ dias; e (iv) a imunização considerada imediata após a vacinação, sem intervalo de soroconversão. Trabalhos futuros podem expandir diretamente esta base de código para incluir o compartimento latente (SEIRV), dinâmica demográfica, atraso vacinal e estrutura espacial em redes ou bairros urbanos.
+
+Em conclusão, a modelagem SIR com vacinação demonstrou, de forma clara e reprodutível, que a raiva urbana em uma população de $10.000$ cães com $R_0 = 1{,}80$ pode causar $7.329{,}45$ óbitos sem intervenção, mas é drasticamente mitigada pela imunização rápida: a vacinação moderada evita $69{,}12\%$ das mortes, enquanto o bloqueio intensivo evita $96{,}66\%$ e comprime o pico epidêmico para menos de $40$ animais infectados simultaneamente. O projeto consolida o papel da Epidemiologia Computacional como instrumento acessível para compreender mecanismos de controle e subsidiar estratégias alinhadas à meta global de eliminação da raiva canina.
+
+\section{Disponibilidade de Código e Prompt de IA}
+
+Todo o código-fonte, dependências, dados de saída e figuras deste artigo são abertos e reprodutíveis, estando organizados no repositório GitHub: \url{https://github.com/FuscaRetratil/sir-raiva-urbana}. O repositório inclui: \texttt{src/sir\_raiva.py} (resolução numérica das EDOs, cálculo de métricas e geração das figuras em $300$ DPI), \texttt{results/metrics.csv} (valores numéricos utilizados na Tabela~\ref{tab:resultados}), \texttt{figures/} (Figuras~\ref{fig:cenarios} e~\ref{fig:sir_base}), \texttt{requirements.txt} (bibliotecas Python), \texttt{paper/} (código-fonte LaTeX e referências BibTeX) e \texttt{README.md}. Em conformidade com as boas práticas de transparência acadêmica no uso de inteligência artificial generativa, o texto integral do prompt utilizado para estruturar e validar o projeto encontra-se documentado no arquivo \texttt{PROMPT\_IA.md} na raiz do repositório.
+
+\bibliographystyle{unsrt}
+\IfFileExists{paper/references.bib}{\bibliography{paper/references}}{\bibliography{references}}
+
+\end{document}

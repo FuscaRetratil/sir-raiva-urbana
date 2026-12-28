@@ -1,0 +1,4 @@
+cenario,beta,gamma,R0,nu,pico_infectados,dia_pico,total_infectados_obitos,reducao_obitos_pct,reducao_pico_pct,total_vacinados,suscetiveis_finais,infectados_finais,removidos_finais,erro_conservacao
+Cenário Base (Sem Vacinação),0.36,0.2,1.8,0.0,1184.52,40.2,7329.45,0.0,0.0,0.0,2670.55,0.0017,7329.45,9.095e-12
+Vacinação Moderada,0.36,0.2,1.8,0.01,269.51,40.04,2263.21,69.12,77.25,6638.01,1098.79,0.0001,8901.21,5.457e-12
+Vacinação Intensiva (Bloqueio),0.36,0.2,1.8,0.03,39.51,18.93,244.52,96.66,96.66,9712.31,43.18,0.0,9956.82,1.091e-11
